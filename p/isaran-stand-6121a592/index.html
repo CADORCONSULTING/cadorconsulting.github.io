@@ -115,7 +115,7 @@ nav button i{display:block;font-style:normal;font-size:19px;line-height:1.2}
 <section class="tab" id="t-simu">
   <div class="card secret">
     <h2>Simulation, pour la direction</h2>
-    <p class="muted">Ce que chacun peut toucher selon le palier atteint et son panier moyen. Les lignes « résultat » ne se montrent pas aux vendeurs. Tout se règle dans l'onglet Réglages.</p>
+    <p class="muted">Ce que chacun peut toucher selon le palier atteint et son panier moyen. Tout se règle dans l'onglet Réglages.</p>
     <div id="simu"></div>
   </div>
 </section>
@@ -528,7 +528,7 @@ function renderSimu(){
     h += `<tr><td>P${i+1}</td><td>${eur(cout-jgMax)}</td><td>${eur(jgMax)}</td><td>${eur(cout)}</td>${avecRes ? `<td>${eur(res)}</td><td>${pct(cout/(res||1),1)}</td><td>${sup}</td>` : `<td>${pct(cout/(p||1),1)}</td>`}</tr>`;
     prevCout = cout; prevRes = res;
   });
-  h += `</table></div>` + (avecRes ? "" : `<p class="muted">Pour voir la part du résultat rendue aux vendeurs, restaurer le fichier de réglages de la direction.</p>`) + `<p class="muted">Montants calculés sur le « fixe par jour » saisi pour chaque vendeur. Coût chargé à confirmer avec l'expert-comptable. Le principe : plus le chiffre monte, plus la part rendue aux vendeurs augmente, l'entreprise gardant l'essentiel du supplément.</p>`;
+  h += `</table></div>` + `<p class="muted">Montants calculés sur le « fixe par jour » saisi pour chaque vendeur. Coût chargé à confirmer avec l'expert-comptable. Le principe : plus le chiffre monte, plus la prime de l'équipe augmente.</p>`;
   $("simu").innerHTML = h;
 }
 
